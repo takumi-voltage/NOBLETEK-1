@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOBLETEK | Custom Exhaust Manufacturing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#030811;--navy-dark:#060d1c;--navy-mid:#091528;--navy-light:#0e1e3a;
+  --blue-accent:#1a3a6e;
+  --gold:#b8922a;--gold-bright:#d4a843;--gold-dim:rgba(184,146,42,0.10);--gold-border:rgba(184,146,42,0.25);
+  --silver:#9aa0b2;--silver-light:#c8cdd8;--white:#f0ede8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--navy-deep);color:var(--white);overflow-x:hidden}
+a{text-decoration:none}
+
+.shimmer{background:linear-gradient(90deg,#6a4e10 0%,#c9a240 25%,#f5e070 50%,#c9a240 75%,#6a4e10 100%);background-size:250% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
+@keyframes shimmer{0%{background-position:250% center}100%{background-position:-250% center}}
+
+header{position:fixed;width:100%;top:0;z-index:500;padding:22px 52px;display:flex;justify-content:space-between;align-items:center;transition:background .5s,padding .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(3,8,17,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:16px 52px;border-bottom:1px solid var(--gold-border)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:8px;color:var(--gold)}
+nav{display:flex;gap:36px;align-items:center}
+nav a{font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--silver);transition:color .3s}
+nav a:hover{color:var(--gold)}
+.nav-line{width:1px;height:16px;background:var(--gold-border)}
+
+.hero{height:100vh;min-height:620px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 90%,rgba(20,50,110,.45) 0%,transparent 65%),radial-gradient(ellipse 40% 30% at 20% 30%,rgba(10,25,60,.3) 0%,transparent 60%),linear-gradient(160deg,#060d1c 0%,#030811 50%,#030810 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(184,146,42,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(184,146,42,.03) 1px,transparent 1px);background-size:80px 80px;transform:perspective(600px) rotateX(18deg) scale(1.5) translateY(14%);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 55%);mask-image:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 55%)}
+.hero-glow{position:absolute;width:800px;height:800px;top:55%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(26,58,110,.12) 0%,rgba(184,146,42,.04) 40%,transparent 70%);pointer-events:none}
+.hero-particles{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;background:var(--gold);border-radius:50%;animation:pfloat linear infinite}
+@keyframes pfloat{0%{opacity:0;transform:translateY(0)}10%{opacity:.5}90%{opacity:.1}100%{opacity:0;transform:translateY(-100vh)}}
+
+.hero-content{position:relative;z-index:2;padding:0 24px;width:100%}
+.h-line{width:1px;height:70px;background:linear-gradient(to bottom,transparent,var(--gold));margin:0 auto 32px;opacity:0;animation:aFadeUp 1s .2s both}
+.h-eye{font-size:8px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;opacity:0;animation:aFadeUp .9s .5s both}
+.h-logo-wrap{margin-bottom:24px;opacity:0;animation:aFadeUp 1s .35s both}
+.h-logo-box{display:inline-block;border:1px solid var(--gold-border);padding:16px 52px;position:relative}
+.h-logo-box::before,.h-logo-box::after{content:'';position:absolute;width:8px;height:8px;border-color:var(--gold);border-style:solid}
+.h-logo-box::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.h-logo-box::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.h-logo-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,12vw,96px);letter-spacing:clamp(10px,2.5vw,24px);display:block;line-height:1}
+.h-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,2.5vw,22px);letter-spacing:5px;color:var(--silver-light);margin-bottom:8px;opacity:0;animation:aFadeUp .9s .7s both}
+.h-sub{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--silver);opacity:0;animation:aFadeUp .9s .85s both}
+.h-div{display:flex;align-items:center;gap:16px;justify-content:center;margin:28px auto;opacity:0;animation:aFadeUp .9s 1s both}
+.h-div-line{flex:0 0 60px;height:1px;background:linear-gradient(to right,transparent,var(--gold))}
+.h-div-line.r{background:linear-gradient(to left,transparent,var(--gold))}
+.h-div-diamond{width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+.h-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:aFadeUp .9s 1.1s both}
+.h-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:aFadeUp .9s 1.6s both}
+.h-scroll span{font-size:7px;letter-spacing:4px;color:var(--silver);text-transform:uppercase}
+.h-scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:pulse 2.5s ease infinite}
+@keyframes pulse{0%,100%{opacity:.2}50%{opacity:1}}
+
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border:1px solid var(--gold);color:var(--gold);font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;position:relative;overflow:hidden;transition:color .35s}
+.btn-primary::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .35s;z-index:0}
+.btn-primary:hover{color:var(--navy-deep)}.btn-primary:hover::before{transform:translateX(0)}
+.btn-primary span{position:relative;z-index:1}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border:1px solid rgba(154,160,178,.3);color:var(--silver);font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;transition:all .3s}
+.btn-secondary:hover{border-color:var(--silver);color:var(--white)}
+
+@keyframes aFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.rv.show{opacity:1;transform:translateY(0)}
+.rv-left{opacity:0;transform:translateX(-36px);transition:opacity .75s ease,transform .75s ease}
+.rv-left.show{opacity:1;transform:translateX(0)}
+.rv-right{opacity:0;transform:translateX(36px);transition:opacity .75s ease,transform .75s ease}
+.rv-right.show{opacity:1;transform:translateX(0)}
+.rv-scale{opacity:0;transform:scale(.93);transition:opacity .75s ease,transform .75s ease}
+.rv-scale.show{opacity:1;transform:scale(1)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.26s}.d4{transition-delay:.36s}.d5{transition-delay:.46s}
+
+.section{padding:110px 8%;position:relative;z-index:2}
+.section-alt{background:linear-gradient(180deg,var(--navy-dark) 0%,var(--navy-mid) 50%,var(--navy-dark) 100%)}
+.s-label{font-size:8px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:14px}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5vw,52px);letter-spacing:4px;line-height:1.1;margin-bottom:20px}
+.s-div{display:flex;align-items:center;gap:12px;margin:20px 0 32px}
+.s-div-line{flex:0 0 40px;height:1px;background:linear-gradient(to right,var(--gold),transparent)}
+.s-div-dot{width:4px;height:4px;background:var(--gold);transform:rotate(45deg)}
+.s-body{font-size:13px;font-weight:300;line-height:2;color:var(--silver);max-width:560px}
+.sep{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--gold-border),transparent)}
+
+/* ABOUT */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-frame{position:relative;padding:20px}
+.about-frame::before{content:'';position:absolute;top:0;left:0;width:60%;height:60%;border-top:1px solid var(--gold-border);border-left:1px solid var(--gold-border)}
+.about-frame::after{content:'';position:absolute;bottom:0;right:0;width:60%;height:60%;border-bottom:1px solid var(--gold-border);border-right:1px solid var(--gold-border)}
+.about-img{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,var(--navy-mid) 0%,var(--navy-light) 50%,var(--blue-accent) 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-img::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(184,146,42,.04) 2px,rgba(184,146,42,.04) 4px)}
+.about-img-lbl{text-align:center;position:relative;z-index:1}
+.about-img-lbl span:first-child{font-family:'Bebas Neue',sans-serif;font-size:64px;letter-spacing:4px;color:rgba(184,146,42,.15);display:block}
+.about-img-lbl span:last-child{font-size:8px;letter-spacing:4px;color:rgba(184,146,42,.4);text-transform:uppercase}
+.about-badge{position:absolute;bottom:-16px;right:-16px;background:var(--gold);color:var(--navy-deep);padding:14px 20px;text-align:center}
+.about-badge span:first-child{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;display:block;line-height:1}
+.about-badge span:last-child{font-size:7px;letter-spacing:2px;text-transform:uppercase;display:block;margin-top:2px}
+.about-stats{display:flex;gap:32px;margin-top:40px}
+.stat{border-left:2px solid var(--gold-border);padding-left:16px}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px;color:var(--gold);display:block;line-height:1}
+.stat-txt{font-size:8px;letter-spacing:2px;color:var(--silver);text-transform:uppercase;margin-top:4px;display:block}
+
+/* STRENGTH */
+.strength-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px}
+.strength-card{background:var(--navy-mid);padding:48px 36px;position:relative;overflow:hidden;transition:background .4s}
+.strength-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .5s}
+.strength-card:hover{background:var(--navy-light)}
+.strength-card:hover::before{transform:scaleX(1)}
+.strength-bg-txt{position:absolute;bottom:-10px;right:10px;font-family:'Bebas Neue',sans-serif;font-size:90px;letter-spacing:2px;color:rgba(184,146,42,.04);line-height:1;pointer-events:none}
+.strength-icon{width:44px;height:44px;border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.strength-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.strength-num{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:4px;color:var(--gold);margin-bottom:14px;display:block}
+.strength-en{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;margin-bottom:6px}
+.strength-ja{font-size:11px;font-weight:300;letter-spacing:3px;color:var(--silver);margin-bottom:20px}
+.strength-body{font-size:12px;font-weight:300;line-height:1.9;color:var(--silver)}
+
+/* SERVICES */
+.services-wrap{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+.service-item{display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid rgba(154,160,178,.1);transition:all .3s}
+.service-item:first-child{border-top:1px solid rgba(154,160,178,.1)}
+.service-item:hover{padding-left:10px}
+.service-num{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;color:var(--gold);flex:0 0 32px}
+.service-name-en{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--white);display:block}
+.service-name-ja{font-size:11px;font-weight:300;letter-spacing:2px;color:var(--silver);display:block;margin-top:3px}
+.service-arrow{margin-left:auto;color:var(--silver);transition:all .3s;font-size:18px}
+.service-item:hover .service-arrow{color:var(--gold);transform:translateX(4px)}
+
+/* MATERIALS */
+.materials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.material-card{background:linear-gradient(135deg,var(--navy-mid) 0%,var(--navy-light) 100%);padding:40px 32px;border:1px solid rgba(154,160,178,.08);transition:border-color .4s;position:relative}
+.material-card::after{content:'';position:absolute;inset:0;border:1px solid var(--gold-border);opacity:0;transition:opacity .4s;pointer-events:none}
+.material-card:hover{border-color:transparent}.material-card:hover::after{opacity:1}
+.material-symbol{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:4px;line-height:1;margin-bottom:16px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-bright) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.material-name-en{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--white);margin-bottom:4px}
+.material-name-ja{font-size:11px;font-weight:300;letter-spacing:2px;color:var(--silver);margin-bottom:20px}
+.material-desc{font-size:11px;font-weight:300;line-height:1.9;color:var(--silver)}
+.material-bar{height:2px;background:linear-gradient(to right,var(--gold),transparent);margin-top:24px}
+
+/* VEHICLES */
+.vehicles-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px}
+.vehicle-group{background:var(--navy-mid);padding:40px;border:1px solid rgba(154,160,178,.06)}
+.vehicle-group-label{font-size:8px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block}
+.vehicle-group-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;margin-bottom:28px}
+.vehicle-tags{display:flex;flex-wrap:wrap;gap:8px}
+.vehicle-tag{padding:7px 16px;border:1px solid rgba(154,160,178,.15);font-size:10px;font-weight:500;letter-spacing:2px;color:var(--silver-light);transition:all .3s}
+.vehicle-tag:hover{border-color:var(--gold-border);color:var(--gold)}
+.vehicle-note{margin-top:32px;padding-top:24px;border-top:1px solid rgba(154,160,178,.08);font-size:11px;font-weight:300;letter-spacing:1px;color:var(--silver);grid-column:1/-1}
+
+/* WORKFLOW */
+.workflow-list{margin:60px auto 0;max-width:640px;position:relative}
+.workflow-list::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(184,146,42,.1))}
+.workflow-item{display:flex;gap:40px;position:relative}
+.workflow-item+.workflow-item{margin-top:2px}
+.workflow-dot{flex:0 0 48px;width:48px;height:48px;border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;background:var(--navy-deep);position:relative;z-index:1}
+.workflow-dot::before{content:'';position:absolute;inset:4px;background:var(--gold-dim)}
+.workflow-dot-num{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;color:var(--gold)}
+.workflow-body{flex:1;padding:12px 0 48px}
+.workflow-item:last-child .workflow-body{padding-bottom:0}
+.workflow-en{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;margin-bottom:4px}
+.workflow-ja{font-size:11px;font-weight:300;letter-spacing:2px;color:var(--silver);margin-bottom:12px}
+.workflow-desc{font-size:12px;font-weight:300;line-height:1.9;color:var(--silver)}
+
+/* DELIVERY */
+.delivery-box{background:linear-gradient(135deg,var(--navy-mid) 0%,var(--navy-light) 100%);border:1px solid var(--gold-border);padding:60px;display:flex;align-items:center;gap:60px;margin:80px auto 0;max-width:800px;position:relative;overflow:hidden}
+.delivery-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.delivery-num{font-family:'Bebas Neue',sans-serif;font-size:96px;letter-spacing:4px;line-height:1;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-bright) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex:0 0 auto;text-align:center}
+.delivery-unit{font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;display:block;margin-top:-8px;text-align:center}
+.delivery-divider{width:1px;height:80px;background:var(--gold-border);flex:0 0 1px}
+.delivery-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;margin-bottom:12px}
+.delivery-body{font-size:12px;font-weight:300;line-height:2;color:var(--silver)}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:60px}
+.gallery-item{aspect-ratio:4/3;background:linear-gradient(135deg,var(--navy-mid) 0%,var(--blue-accent) 100%);position:relative;overflow:hidden;cursor:pointer}
+.gallery-item:first-child{grid-column:span 2;aspect-ratio:2/1}
+.gallery-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .5s}
+.gallery-item:hover .gallery-inner{transform:scale(1.05)}
+.gallery-bg{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(184,146,42,.03) 3px,rgba(184,146,42,.03) 6px)}
+.gallery-lbl{text-align:center;position:relative;z-index:1}
+.gallery-lbl span:first-child{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:rgba(184,146,42,.2);display:block;margin-bottom:6px}
+.gallery-lbl span:last-child{font-size:7px;letter-spacing:3px;color:rgba(184,146,42,.3);text-transform:uppercase}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,8,17,.8) 0%,transparent 50%);opacity:0;transition:opacity .4s}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-note{font-size:11px;font-weight:300;letter-spacing:1px;color:var(--silver);margin-top:20px;text-align:center}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-intro{font-size:13px;font-weight:300;line-height:2;color:var(--silver);margin-bottom:40px}
+.contact-methods{display:flex;flex-direction:column;gap:16px}
+.contact-btn{display:flex;align-items:center;gap:20px;padding:20px 28px;border:1px solid rgba(154,160,178,.12);transition:all .35s;position:relative;overflow:hidden;color:inherit}
+.contact-btn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .35s}
+.contact-btn:hover{border-color:var(--gold-border);background:var(--gold-dim);padding-left:36px}
+.contact-btn:hover::before{transform:scaleY(1)}
+.contact-btn-icon{width:40px;height:40px;border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+.contact-btn-icon svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.contact-btn-lbl{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--silver);display:block}
+.contact-btn-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--white);display:block;margin-top:2px}
+.contact-btn-arrow{margin-left:auto;color:var(--silver);transition:all .3s;font-size:18px}
+.contact-btn:hover .contact-btn-arrow{transform:translateX(4px);color:var(--gold)}
+.contact-note{font-size:10px;font-weight:300;letter-spacing:1px;color:var(--silver);line-height:1.8;margin-top:8px}
+
+/* COMPANY */
+.company-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.company-row{display:flex;gap:0;padding:18px 0;border-bottom:1px solid rgba(154,160,178,.1)}
+.company-row:first-child{border-top:1px solid rgba(154,160,178,.1)}
+.company-key{font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--silver);flex:0 0 140px}
+.company-val{font-size:12px;font-weight:300;letter-spacing:1px;color:var(--silver-light);line-height:1.7}
+.company-map{background:linear-gradient(135deg,var(--navy-mid) 0%,var(--navy-light) 100%);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid rgba(154,160,178,.08);position:relative;overflow:hidden}
+.company-map::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 24px,rgba(184,146,42,.03) 24px,rgba(184,146,42,.03) 25px),repeating-linear-gradient(90deg,transparent,transparent 24px,rgba(184,146,42,.03) 24px,rgba(184,146,42,.03) 25px)}
+.map-pin{text-align:center;position:relative;z-index:1}
+.map-pin-icon{width:40px;height:40px;border:2px solid var(--gold);border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.map-pin-inner{width:12px;height:12px;background:var(--gold);border-radius:50%;transform:rotate(45deg)}
+.map-pin-txt{font-size:9px;letter-spacing:3px;color:var(--silver);text-transform:uppercase}
+
+footer{background:var(--navy-deep);border-top:1px solid var(--gold-border);padding:60px 8%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:8px;color:var(--gold);display:block;margin-bottom:8px}
+.footer-tagline{font-size:9px;letter-spacing:3px;color:var(--silver);text-transform:uppercase}
+.footer-right{text-align:right}
+.footer-copy{font-size:9px;letter-spacing:2px;color:rgba(154,160,178,.4);text-transform:uppercase}
+.footer-addr{font-size:10px;font-weight:300;letter-spacing:1px;color:var(--silver);margin-top:6px}
+
+@media(max-width:900px){
+  .about-wrap,.vehicles-wrap,.contact-wrap,.company-wrap,.services-wrap{grid-template-columns:1fr}
+  .strength-grid,.materials-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item:first-child{grid-column:span 1;aspect-ratio:4/3}
+  .delivery-box{flex-direction:column;padding:40px;gap:32px}
+  nav{display:none}
+  header{padding:18px 24px}
+  .section{padding:80px 6%}
+  footer{grid-template-columns:1fr;text-align:center}
+  .footer-right{text-align:center}
+}
+@media(max-width:600px){.gallery-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <a href="#" class="logo shimmer">NOBLETEK</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#strength">Strength</a>
+    <a href="#services">Services</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#gallery">Gallery</a>
+    <div class="nav-line"></div>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="h-line"></div>
+    <p class="h-eye">Custom Exhaust Manufacturing</p>
+    <div class="h-logo-wrap">
+      <div class="h-logo-box">
+        <span class="h-logo-text shimmer">NOBLETEK</span>
+      </div>
+    </div>
+    <p class="h-title">オーダーメイドマフラー製作 / オリジナルマフラー製作</p>
+    <p class="h-sub">Gunma, Japan &nbsp;—&nbsp; Precision Welding &amp; Exhaust Fabrication</p>
+    <div class="h-div">
+      <span class="h-div-line"></span>
+      <span class="h-div-diamond"></span>
+      <span class="h-div-line r"></span>
+    </div>
+    <div class="h-btns">
+      <a href="#contact" class="btn-primary"><span>お問い合わせ</span></a>
+      <a href="#gallery" class="btn-secondary"><span>ギャラリーを見る</span></a>
+    </div>
+  </div>
+  <div class="h-scroll"><span>Scroll</span><div class="h-scroll-bar"></div></div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-wrap">
+    <div class="rv-left">
+      <span class="s-label">About NOBLETEK</span>
+      <h2 class="s-title">エキゾースト<br>製作会社</h2>
+      <div class="s-div"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+      <p class="s-body">NOBLETEKは、オーダーメイドマフラー製作、オリジナルマフラー製作、マフラー製造を行うエキゾースト製作会社です。<br><br>車両ごとのレイアウトや条件に合わせて、設計、加工、溶接、仕上げまで丁寧に行い、既製品では実現できないエキゾーストを形にします。<br><br>ワンオフマフラー製作だけでなく、旧車マフラーの修理や加工にも対応しています。</p>
+      <div class="about-stats">
+        <div class="stat rv d2"><span class="stat-num shimmer">3</span><span class="stat-txt">Materials</span></div>
+        <div class="stat rv d3"><span class="stat-num shimmer">1.5mo~</span><span class="stat-txt">Delivery</span></div>
+        <div class="stat rv d4"><span class="stat-num shimmer">All</span><span class="stat-txt">Car Types</span></div>
+      </div>
+    </div>
+    <div class="rv-right d2">
+      <div class="about-frame">
+        <div class="about-img">
+          <div class="about-img-lbl">
+            <span>WELD</span>
+            <span>Photo Here</span>
+          </div>
+        </div>
+        <div class="about-badge">
+          <span>NBT</span>
+          <span>Nobletek</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section section-alt" id="strength">
+  <div style="text-align:center">
+    <span class="s-label rv">Our Strength</span>
+    <h2 class="s-title rv d1">NOBLETEKの強み</h2>
+    <div class="s-div rv d2" style="justify-content:center"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+  </div>
+  <div class="strength-grid">
+    <div class="strength-card rv d1">
+      <div class="strength-bg-txt">01</div>
+      <div class="strength-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="strength-num">01</span>
+      <p class="strength-en">WELDING</p>
+      <p class="strength-ja">高い溶接技術</p>
+      <p class="strength-body">エキゾースト製作において、溶接の精度は品質を大きく左右します。NOBLETEKでは、強度・精度・仕上がりの美しさを兼ね備えた高品質な溶接を行っています。</p>
+    </div>
+    <div class="strength-card rv d2">
+      <div class="strength-bg-txt">02</div>
+      <div class="strength-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+      <span class="strength-num">02</span>
+      <p class="strength-en">CUSTOM DESIGN</p>
+      <p class="strength-ja">ワンオフ設計</p>
+      <p class="strength-body">車両ごとのスペースやレイアウトに合わせて、最適な構成を考えながら設計・製作を行います。既製品では対応できない車両や仕様にも柔軟に対応します。</p>
+    </div>
+    <div class="strength-card rv d3">
+      <div class="strength-bg-txt">03</div>
+      <div class="strength-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <span class="strength-num">03</span>
+      <p class="strength-en">SOUND TUNING</p>
+      <p class="strength-ja">音作りへの対応力</p>
+      <p class="strength-body">マフラーは性能だけでなく、音の印象も大きな要素です。高音、低音、音量感など、車両やご希望に応じたエキゾーストサウンドを製作します。</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="services">
+  <div class="services-wrap">
+    <div class="rv-left">
+      <span class="s-label">Services</span>
+      <h2 class="s-title">サービス<br>内容</h2>
+      <div class="s-div"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+      <p class="s-body" style="font-size:12px">オーダーメイドからワンオフ製作、修理・加工まで幅広く対応しています。</p>
+    </div>
+    <div>
+      <div class="service-item rv d1"><span class="service-num">01</span><div><span class="service-name-en">Order-Made Muffler</span><span class="service-name-ja">オーダーメイドマフラー製作</span></div><span class="service-arrow">→</span></div>
+      <div class="service-item rv d2"><span class="service-num">02</span><div><span class="service-name-en">Original Muffler</span><span class="service-name-ja">オリジナルマフラー製作</span></div><span class="service-arrow">→</span></div>
+      <div class="service-item rv d3"><span class="service-num">03</span><div><span class="service-name-en">One-Off Fabrication</span><span class="service-name-ja">ワンオフマフラー製作</span></div><span class="service-arrow">→</span></div>
+      <div class="service-item rv d4"><span class="service-num">04</span><div><span class="service-name-en">Muffler Manufacturing</span><span class="service-name-ja">マフラー製造</span></div><span class="service-arrow">→</span></div>
+      <div class="service-item rv d5"><span class="service-num">05</span><div><span class="service-name-en">Repair &amp; Modification</span><span class="service-name-ja">マフラー修理・加工</span></div><span class="service-arrow">→</span></div>
+      <div class="service-item rv d5"><span class="service-num">06</span><div><span class="service-name-en">Classic Car Restoration</span><span class="service-name-ja">旧車マフラー修復・加工</span></div><span class="service-arrow">→</span></div>
+      <div class="service-item rv d5"><span class="service-num">07</span><div><span class="service-name-en">Welding Works</span><span class="service-name-ja">各種溶接加工</span></div><span class="service-arrow">→</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section section-alt" id="materials">
+  <div style="text-align:center">
+    <span class="s-label rv">Materials</span>
+    <h2 class="s-title rv d1">対応素材</h2>
+    <div class="s-div rv d2" style="justify-content:center"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+    <p class="s-body rv d2" style="margin:0 auto;text-align:center">用途や仕様に応じて様々な素材に対応しています。素材の特性を考慮しながら、最適なエキゾースト製作を行います。</p>
+  </div>
+  <div class="materials-grid">
+    <div class="material-card rv d1">
+      <p class="material-symbol">SUS</p>
+      <p class="material-name-en">Stainless Steel</p>
+      <p class="material-name-ja">ステンレス</p>
+      <p class="material-desc">耐久性と加工性を兼ね備えた、エキゾースト製作のスタンダード素材。幅広い車種・用途に対応します。</p>
+      <div class="material-bar"></div>
+    </div>
+    <div class="material-card rv d2">
+      <p class="material-symbol">IN</p>
+      <p class="material-name-en">Inconel</p>
+      <p class="material-name-ja">インコネル</p>
+      <p class="material-desc">高温・腐食環境に優れた耐性を持つ特殊合金。一般的なショップでは対応が難しい素材にも製作対応します。</p>
+      <div class="material-bar"></div>
+    </div>
+    <div class="material-card rv d3">
+      <p class="material-symbol">Ti</p>
+      <p class="material-name-en">Titanium</p>
+      <p class="material-name-ja">チタン</p>
+      <p class="material-desc">軽量かつ高強度なチタン素材にも対応。独特の発色と軽量化を求める方にご選択いただけます。</p>
+      <div class="material-bar"></div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="vehicles">
+  <span class="s-label rv">Compatible Vehicles</span>
+  <h2 class="s-title rv d1">対応車種</h2>
+  <div class="s-div rv d2"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+  <p class="s-body rv d2">国産車から輸入車まで、幅広い車種に対応しています。</p>
+  <div class="vehicles-wrap">
+    <div class="vehicle-group rv-left d2">
+      <span class="vehicle-group-label">Domestic</span>
+      <p class="vehicle-group-title">国産車</p>
+      <div class="vehicle-tags">
+        <span class="vehicle-tag">Toyota</span>
+        <span class="vehicle-tag">Nissan</span>
+        <span class="vehicle-tag">Lexus</span>
+      </div>
+    </div>
+    <div class="vehicle-group rv-right d2">
+      <span class="vehicle-group-label">Import</span>
+      <p class="vehicle-group-title">輸入車</p>
+      <div class="vehicle-tags">
+        <span class="vehicle-tag">Mercedes-Benz</span>
+        <span class="vehicle-tag">BMW</span>
+        <span class="vehicle-tag">Audi</span>
+        <span class="vehicle-tag">Porsche</span>
+        <span class="vehicle-tag">Maserati</span>
+        <span class="vehicle-tag">Ferrari</span>
+        <span class="vehicle-tag">Lamborghini</span>
+        <span class="vehicle-tag">Bentley</span>
+      </div>
+    </div>
+    <p class="vehicle-note rv">また、旧車のマフラー修理・加工にも対応しています。詳しくはお問い合わせください。</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section section-alt" id="workflow">
+  <div style="text-align:center">
+    <span class="s-label rv">Workflow</span>
+    <h2 class="s-title rv d1">製作の流れ</h2>
+    <div class="s-div rv d2" style="justify-content:center"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+  </div>
+  <div class="workflow-list">
+    <div class="workflow-item rv d1">
+      <div class="workflow-dot"><span class="workflow-dot-num">1</span></div>
+      <div class="workflow-body">
+        <p class="workflow-en">CONTACT</p>
+        <p class="workflow-ja">お問い合わせ</p>
+        <p class="workflow-desc">電話 / LINE / Instagram よりお問い合わせください。</p>
+      </div>
+    </div>
+    <div class="workflow-item rv d2">
+      <div class="workflow-dot"><span class="workflow-dot-num">2</span></div>
+      <div class="workflow-body">
+        <p class="workflow-en">MEETING</p>
+        <p class="workflow-ja">打ち合わせ</p>
+        <p class="workflow-desc">車種、仕様、ご希望の音質などについて詳細な打ち合わせを行います。</p>
+      </div>
+    </div>
+    <div class="workflow-item rv d3">
+      <div class="workflow-dot"><span class="workflow-dot-num">3</span></div>
+      <div class="workflow-body">
+        <p class="workflow-en">ESTIMATE</p>
+        <p class="workflow-ja">お見積り</p>
+        <p class="workflow-desc">実績の多い車両は概算見積をご案内できます。現車確認が必要な場合は、確認後に正式なお見積りを提示します。</p>
+      </div>
+    </div>
+    <div class="workflow-item rv d4">
+      <div class="workflow-dot"><span class="workflow-dot-num">4</span></div>
+      <div class="workflow-body">
+        <p class="workflow-en">INTAKE</p>
+        <p class="workflow-ja">入庫</p>
+        <p class="workflow-desc">作業日程を調整し、車両をお預かりします。</p>
+      </div>
+    </div>
+    <div class="workflow-item rv d5">
+      <div class="workflow-dot"><span class="workflow-dot-num">5</span></div>
+      <div class="workflow-body">
+        <p class="workflow-en">FABRICATION</p>
+        <p class="workflow-ja">製作</p>
+        <p class="workflow-desc">車両に合わせてマフラー製作を行います。</p>
+      </div>
+    </div>
+    <div class="workflow-item rv d5">
+      <div class="workflow-dot"><span class="workflow-dot-num">6</span></div>
+      <div class="workflow-body">
+        <p class="workflow-en">DELIVERY</p>
+        <p class="workflow-ja">ご精算・納車</p>
+        <p class="workflow-desc">完成後、ご精算後に納車となります。</p>
+      </div>
+    </div>
+  </div>
+  <div class="delivery-box rv">
+    <div>
+      <p class="delivery-num">1.5</p>
+      <span class="delivery-unit">months ~</span>
+    </div>
+    <div class="delivery-divider"></div>
+    <div>
+      <p class="delivery-title">納期について</p>
+      <p class="delivery-body">ワンオフ製作のため、納期は車両や内容により異なります。目安として約1.5ヶ月〜となります。詳しくはお気軽にお問い合わせください。</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="gallery">
+  <span class="s-label rv">Gallery</span>
+  <h2 class="s-title rv d1">製作事例</h2>
+  <div class="s-div rv d2"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+  <div class="gallery-grid">
+    <div class="gallery-item rv-scale d1">
+      <div class="gallery-inner"><div class="gallery-bg"></div><div class="gallery-lbl"><span>EXHAUST</span><span>Main Work Photo</span></div></div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item rv-scale d2">
+      <div class="gallery-inner"><div class="gallery-bg"></div><div class="gallery-lbl"><span>WELD</span><span>Welding Photo</span></div></div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item rv-scale d3">
+      <div class="gallery-inner"><div class="gallery-bg"></div><div class="gallery-lbl"><span>PIPE</span><span>Pipe Work</span></div></div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item rv-scale d4">
+      <div class="gallery-inner"><div class="gallery-bg"></div><div class="gallery-lbl"><span>CAR</span><span>Vehicle Photo</span></div></div>
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item rv-scale d5">
+      <div class="gallery-inner"><div class="gallery-bg"></div><div class="gallery-lbl"><span>FINISH</span><span>Finished Work</span></div></div>
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+  <p class="gallery-note rv">※ 写真は佐野さんの作業写真・車両写真に差し替えて使用します</p>
+</section>
+
+<div class="sep"></div>
+
+<section class="section section-alt" id="contact">
+  <div class="contact-wrap">
+    <div class="rv-left">
+      <span class="s-label">Contact</span>
+      <h2 class="s-title">お問い合わせ</h2>
+      <div class="s-div"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+      <p class="contact-intro">オーダーメイドマフラー製作、オリジナルマフラー製作、修理・加工のご相談は下記よりお気軽にお問い合わせください。</p>
+    </div>
+    <div class="contact-methods rv-right d2">
+      <a href="tel:0270753215" class="contact-btn">
+        <div class="contact-btn-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.66 10.78a19.79 19.79 0 01-3.07-8.67A2 2 0 012.6 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006 6l.91-.91a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></div>
+        <div><span class="contact-btn-lbl">Phone</span><span class="contact-btn-name">0270-75-3215</span></div>
+        <span class="contact-btn-arrow">→</span>
+      </a>
+      <a href="#" class="contact-btn">
+        <div class="contact-btn-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><span class="contact-btn-lbl">Line</span><span class="contact-btn-name">LINE</span></div>
+        <span class="contact-btn-arrow">→</span>
+      </a>
+      <a href="#" class="contact-btn">
+        <div class="contact-btn-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div><span class="contact-btn-lbl">Instagram</span><span class="contact-btn-name">@NOBLETEK</span></div>
+        <span class="contact-btn-arrow">→</span>
+      </a>
+      <p class="contact-note">LINE・InstagramのURLは後ほど設定できます</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="company">
+  <div class="company-wrap">
+    <div class="rv-left">
+      <span class="s-label">Company</span>
+      <h2 class="s-title">会社情報</h2>
+      <div class="s-div"><span class="s-div-line"></span><span class="s-div-dot"></span></div>
+      <div>
+        <div class="company-row"><span class="company-key">Company</span><span class="company-val">NOBLETEK</span></div>
+        <div class="company-row"><span class="company-key">代表</span><span class="company-val">佐野 貴洋</span></div>
+        <div class="company-row"><span class="company-key">所在地</span><span class="company-val">〒372-0833<br>群馬県伊勢崎市富塚町281-9</span></div>
+        <div class="company-row"><span class="company-key">TEL</span><span class="company-val">0270-75-3215</span></div>
+        <div class="company-row"><span class="company-key">Email</span><span class="company-val">ct.900deep@gmail.com</span></div>
+      </div>
+    </div>
+    <div class="rv-right d2">
+      <div class="company-map">
+        <div class="map-pin">
+          <div class="map-pin-icon"><div class="map-pin-inner"></div></div>
+          <p class="map-pin-txt">Isesaki, Gunma</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <span class="footer-brand">NOBLETEK</span>
+    <span class="footer-tagline">Custom Exhaust Manufacturing — Isesaki, Gunma</span>
+  </div>
+  <div class="footer-right">
+    <p class="footer-copy">&copy; 2025 NOBLETEK. All Rights Reserved.</p>
+    <p class="footer-addr">群馬県伊勢崎市富塚町281-9</p>
+  </div>
+</footer>
+
+<script>
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const revealEls = document.querySelectorAll('.rv,.rv-left,.rv-right,.rv-scale');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => obs.observe(el));
+
+const pc = document.getElementById('particles');
+for (let i = 0; i < 22; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const sz = Math.random() < .5 ? 1 : 2;
+  p.style.cssText = `left:${Math.random()*100}%;top:${80+Math.random()*20}%;width:${sz}px;height:${sz}px;animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*10}s`;
+  pc.appendChild(p);
+}
+</script>
+</body>
+</html>
